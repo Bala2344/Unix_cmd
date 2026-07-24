@@ -1,0 +1,408 @@
+ls ==== List files and directories
+It will show what all the details information what are the directories we have created is ls command.
+
+ls -1 ==== Detailed file list
+It shows which file we created displays detailed list.
+permission, owner size, creating data store long format listing.
+
+ls -lt ==== sort files by modif bication time
+There is number from (1 to 10) It will show list file based on modification.
+Des order (latest first)
+ls - ltr === ASC order (oldest first)
+	
+ls -a ==== Show all files, including hidden files
+-a means all.
+
+ls -lh === Long listing with human readable format
+file size (KB,MB,GB)
+
+Helping commands: whatis ls & man ls:
+whatis ls ==== It shows one time description of a command.
+It is used to list directory contents.
+
+man ls === Diaplay the manual page for a command options and arguments.
+
+uname === It shows system information and system name.
+
+uname -a === It shows like system information.
+
+uname _p === It shows the processor type
+for (e.x) for my pc x86_64... intel core i0 processor.
+
+whoami === Current user who have logged in is whoami.
+
+who === List of users currently logged in.
+
+date === It showing currents system date & time.
+
+cal === It showing current month calender
+
+cal year === It showing the calender for the year 2026.
+(e.x) cal year, cal 2026
+
+cal month year === It showing the calender for July 2026
+(e.x) cal July 2026
+
+id === shows id and groupid
+
+clear === closeubuntu terminal screen.
+
+history === It shows previously executed commands.
+
+pwd === Present working directory
+It shows full path of the current directory
+
+cd === Current directory
+Creating the files in a directory
+Used to navigate between directories.
+
+cd aaa === Move to the specified directory.
+
+cd.. === Move to one step parent directory.
+
+cd ../.. === Move to step back.
+
+cd ~ === move directly to home directory.
+
+cd - === Toggles between current and previous directory.
+
+touch === It is simple command used to create files
+(e.x) touch f1.txt
+
+Multiple files can be create using a single touch command
+(e.x) touch f1 f2 f3
+
+If you want to create bulk amount of files
+(e.x) touch f1{1...100}, touch f1.txt
+
+=== mkdir create directory
+Make directory is used to create new directories
+(e.x) mkdir d1
+
+If you want to create multiple directories
+(e.x) mkdir d1 d2 d3
+
+If you want to create Bulk amount of directories we can use
+(e.x) mkdir f1{1..10} 1 to 10 range
+
+There is the option to create nested directories, we need to use option called -p
+(e.x) mkdir -p a/b/c
+(e.x) mkdir -p {a,b,c}/d{1,2,3} It created nested directories in one command
+
+
+===cat file -name === Display file contents
+for (e.x) cat file -name  ---It will shown view the contents of a file
+
+Pagination issue---Limitation of cat..It does not support pagination.
+when viewing large files the output can scroll past quickly making it difficult to read.
+
+cat -n === It shows the contents of a file with line numbers
+(e.x) cat -n bala.txt
+
+cat > bala.txt === It creates a new file or overwrites an existing file
+old content will be erased
+
+cat >> balaji.txt === Appendtext to an exixting file without overwriting it
+Adds new content at the end
+
+
+=== Wildcard charecters are special symbol used to match filenames or group of files
+* Asterisk --- Matches zero or more chaecters
+
+List all .txt files:
+(e.x) ls *.txt
+
+Files containing a dot:
+(e.x) *.*
+
+List files with exactly two charecters before .txt:
+(e.x) ls ??txt
+
+out put m1.txt,m2.txt
+
+
+Special charecters in unix
+
+. Current directory
+.. Parent directory
+~ Home directory
+> Overwrite
+>> Append
+* All characters
+? One character
+
+
+=== Absolute path- is the complete path to a file or directory
+ex. Full path starting from root
+
+=== Relative path specifies the location of a current file or directory
+ex.Based on current directory
+
+=== pagination issue can be solved using the more or less command. these commands display the file on screen at a time.
+e.x cat shows entire file at once, Large files need pagination
+commands : more or less
+
+=== more: making large files easier to read it allows forward pagination only
+one drawback----cannot move backward
+e.x more file.txt
+
+Keys: Enter ===Next line
+      Space ===Next page
+      Q === Quit 
+
+=== less: is more advanced because it allows both forward and backward navigation
+e.x less file.txt
+
+Keys: Enter ===Next line
+      Space ===Next page
+      Q === Quit 
+      Y === Previous line
+      b === previous page
+
+
+=== Head command is used to display the first few lines of a file, by default, it shows the first 10 lines
+head first 10 line
+e.x head file.txt
+
+=== Tail command is used to display last few lines of a file.by default it shows last 10 lines
+tail lost ten line
+
+e.x tail f1.txt
+
+    tail -f f1.txt//home/balaji/docs/f1.txt
+
+specific lines: tail -2 file.txt
+
+
+
+=== Head and tail commands can be combined using a pipe (|) to display a specific range of lines from a file.
+
+Head & Tail if u want to view 20th line of file
+
+e.x head -20 f1.txt | tail -1 (e.x) it shows last line of the input it receives
+
+    head -15 f1.txt | tail -5 (e.x) it shows 5 lines from those 15 lines
+
+pipe ---sends the output
+
+
+
+=== wc Command 
+
+wc stands for Word Count. It is used to count lines, words, and characters in a file.
+Commonly used for file analysis, reporting, and validation
+
+Advantages:
+To know how many lines are present in a file
+To count the number of words in a file
+To count the number of characters
+Useful while analyzing log files, data files, and reports
+
+wc car.txt ===count how many number of lines,words and characters in a file.
+
+e.x welcome to chennai
+wc –l java.txt ===filename Display only  the no. of lines 
+e.x 1 java.txt
+
+wc –w java.txt ===filename Display  only the no. of words
+e.x 3 java.txt
+
+wc –c java.txt ===filename Display the no. of characters 
+e.x 19 java.txt
+
+Using wc with Pipe (|)
+Used to count output of another command.
+e.x ls | wc -l  Shows number of files in the directory
+e.x 1 
+
+
+=== rmdir Command (Remove Directory)
+
+rmdir is used to delete directories in UNIX.
+It works only if the directory is empty.
+
+e.x rmdir java   (Use to delete empty directories)
+
+
+
+=== rm Command (Remove Files & Directories):
+
+rm is used to delete files and directories in UNIX.
+It is more powerful than rmdir because it can remove:
+
+Removing a File: Deletes the file emp.txt, File is permanently removed
+e.x rm demo1.txt 
+
+Removing a Non-Empty Directory== Deletes project_dir along with all its files and subdirectories
+e.x rm -r demo
+
+rm -rf Option (Recursive + Force)
+rm -rf
+r → recursive
+f → force (no confirmation, no warning) Very dangerous command – use carefully
+
+e.x rm -rf santro
+
+Deleting Non-Empty Directory Forcefully
+rm -rf non_empty_dir 
+
+
+=== cp Command (Copy Files & Directories)
+
+cp is a UNIX/Linux command used to copy files and directories from one location to another.
+Original file remains unchanged. A new copy is created
+
+Copy a File:
+
+cp [options] source  destination
+
+e.x cp file1.txt file2.txt 
+
+Copies file1.txt into a new file named file2.txt
+
+
+Copy File to a Directory
+
+e.x cp emp.txt /home/user/docs/ 
+Copies emp.txt into the docs directory, File name remains the same
+
+
+
+=== mv Command (Move / Rename Files & Directories)
+
+mv is used to move files or directories
+It is also used to rename files or directories
+No duplication of data
+
+Move a File
+	mv honda.txt backup/
+
+Original file is removed from source location
+
+
+Moves honda.txt into the backup directory....File name remains the same
+
+Rename a File
+
+e.x mv emp.txt emp_backup.txt 
+
+No copy is created... Same directory
+
+
+Use -i (Interactive) – Recommended
+
+e.x mv -i emp.txt emp_backup.txt 
+
+Output
+mv: overwrite 'emp_backup.txt'? 
+✔ y → overwrite ✔ n → cancel
+
+
+=== Move Multiple Files
+
+e.x mv f1.txt f2.txt f3.txt backup/ 
+
+✔ Moves all txt files into backup directory
+
+
+=== Move a Directory
+
+e.x mv project backup/ 
+
+✔ Moves entire directory ✔ No -r needed (unlike cp)
+
+
+=== If you Move a  multiple directory
+e.x mv cloud1 cloud2 cloud3 cloud4 Devops/ 
+
+
+
+=== Rename a Directory
+
+e.x mv scala informatica 
+
+✔ Renames the directory ✔ All contents remain unchanged
+
+
+
+=== GREP stands for Global Regular Expression Print.
+
+It is a command-line utility used to search text or patterns inside files.
+GREP scans files line by line and prints lines that match a given pattern.
+
+Advantages:
+To search a word, string, or pattern in files
+To find errors in log files
+To filter command output
+To save time instead of opening large files
+
+Real-time use:
+Searching errors in server logs
+Finding usernames in files
+Checking configuration values
+
+Basic Syntax
+grep ‘string/pattern’ filename
+grep → command
+pattern → what you search
+filename → where you search
+
+First Simple Example
+101 Bala IT 
+102 vicky HR 
+103 Arun IT
+ Command: grep IT emp.txt
+
+
+-i → Ignore Case
+
+Ignores uppercase and lowercase difference.
+
+	grep -i pattern filename 
+E.x 
+	grep -i it emp.txt
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+ 
